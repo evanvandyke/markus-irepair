@@ -1,10 +1,13 @@
+import TechBackground from "@/components/TechBackground";
+
 export default function Hero() {
   return (
     <section
       id="top"
       className="relative overflow-hidden bg-gradient-to-b from-blue-50 to-white"
     >
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
+      <TechBackground />
+      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">
             Trusted local repair experts
