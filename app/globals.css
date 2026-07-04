@@ -25,42 +25,81 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* TechBackground — subtle animated tech backdrop                      */
+/* TechBackground — geometric node-network (plexus) backdrop           */
 /* GPU-friendly: only transform/opacity are animated.                  */
 /* ------------------------------------------------------------------ */
 
-/* Faint circuit-board / grid pattern with a gentle shimmer sweep */
-.tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-  /* Fade the grid out toward the edges so it never reads as a hard box */
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
-  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
-  opacity: 0.7;
+.plexus {
+  /* Fade the mesh toward the edges so it never reads as a hard rectangle */
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 95%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 95%);
 }
 
-/* Shimmer sweep sits on top of the grid, moving diagonally */
-.tech-grid::after {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background: linear-gradient(
-    115deg,
-    transparent 40%,
-    rgba(59, 130, 246, 0.06) 50%,
-    transparent 60%
-  );
-  transform: translateX(-30%);
-  animation: tech-shimmer 14s ease-in-out infinite;
+/* Each cluster drifts as one group, so its edges stay attached to its nodes */
+.plexus-group {
+  will-change: transform;
+}
+
+.plexus-group--a {
+  animation: plexus-drift-a 26s ease-in-out infinite;
+}
+
+.plexus-group--b {
+  animation: plexus-drift-b 32s ease-in-out infinite;
+}
+
+/* Thin connecting edges */
+.plexus-edge {
+  stroke: #60a5fa; /* blue-400 */
+  stroke-width: 1;
+  opacity: 0.22;
+}
+
+/* Nodes gently pulse (opacity + scale about their own center) */
+.plexus-node {
+  fill: #3b82f6; /* blue-500 */
+  opacity: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: plexus-pulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
   will-change: transform, opacity;
 }
 
-/* Slow-drifting translucent blue blobs */
+.plexus-node--hub {
+  fill: #2563eb; /* blue-600 — brighter anchor points */
+  opacity: 0.65;
+}
+
+/* Glow dot that rides along one edge in each cluster */
+.plexus-travel {
+  will-change: transform, opacity;
+}
+
+.plexus-travel--a {
+  animation: plexus-travel-a 9s ease-in-out infinite;
+}
+
+.plexus-travel--b {
+  animation: plexus-travel-b 11s ease-in-out infinite;
+  animation-delay: 2.5s;
+}
+
+.plexus-spark {
+  fill: #3b82f6;
+  opacity: 0.9;
+}
+
+.plexus-spark-halo {
+  fill: #60a5fa;
+  opacity: 0.18;
+}
+
+/* Slow-drifting translucent blue blobs for depth */
 .tech-blob {
-  filter: blur(60px);
-  opacity: 0.5;
+  filter: blur(40px);
+  opacity: 0.75;
   will-change: transform;
 }
 
@@ -71,10 +110,10 @@ body {
   width: 26rem;
   background: radial-gradient(
     circle at center,
-    rgba(96, 165, 250, 0.35),
+    rgba(96, 165, 250, 0.5),
     transparent 70%
   );
-  animation: tech-drift-one 22s ease-in-out infinite;
+  animation: tech-drift-one 16s ease-in-out infinite;
 }
 
 .tech-blob--two {
@@ -84,22 +123,10 @@ body {
   width: 30rem;
   background: radial-gradient(
     circle at center,
-    rgba(147, 197, 253, 0.3),
+    rgba(147, 197, 253, 0.45),
     transparent 70%
   );
-  animation: tech-drift-two 28s ease-in-out infinite;
-}
-
-@keyframes tech-shimmer {
-  0%,
-  100% {
-    transform: translateX(-30%);
-    opacity: 0;
-  }
-  50% {
-    transform: translateX(30%);
-    opacity: 1;
-  }
+  animation: tech-drift-two 20s ease-in-out infinite;
 }
 
 @keyframes tech-drift-one {
@@ -108,7 +135,7 @@ body {
     transform: translate(0, 0) scale(1);
   }
   50% {
-    transform: translate(4rem, 3rem) scale(1.08);
+    transform: translate(6rem, 4rem) scale(1.12);
   }
 }
 
@@ -118,14 +145,79 @@ body {
     transform: translate(0, 0) scale(1);
   }
   50% {
-    transform: translate(-5rem, -3rem) scale(1.1);
+    transform: translate(-7rem, -4rem) scale(1.14);
+  }
+}
+
+/* Whole clusters drift slowly in different directions */
+@keyframes plexus-drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(18px, -12px);
+  }
+}
+
+@keyframes plexus-drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-16px, 14px);
+  }
+}
+
+/* Nodes softly pulse */
+@keyframes plexus-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.5);
+  }
+}
+
+/* Glow dots ride back and forth along one edge, brightest mid-edge */
+@keyframes plexus-travel-a {
+  0%,
+  100% {
+    transform: translate(200px, 220px);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(360px, 180px);
+    opacity: 1;
+  }
+}
+
+@keyframes plexus-travel-b {
+  0%,
+  100% {
+    transform: translate(760px, 220px);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(960px, 180px);
+    opacity: 1;
   }
 }
 
 /* Respect users who prefer reduced motion: keep it static */
 @media (prefers-reduced-motion: reduce) {
-  .tech-grid::after,
+  .plexus-group,
+  .plexus-node,
   .tech-blob {
     animation: none;
+  }
+  /* Freeze the glow dots at their starting node and hide their motion */
+  .plexus-travel {
+    animation: none;
+    opacity: 0.6;
   }
 }

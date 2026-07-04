@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-gradient-to-b from-blue-50 to-white"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-blue-50 to-white"
     >
       <TechBackground />
       <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
